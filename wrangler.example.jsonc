@@ -1,0 +1,14 @@
+// Optional Wrangler configuration template for Cloudflare Pages CLI usage.
+//
+// Standard Git-connected Cloudflare Pages deployments do NOT require this file:
+// just set Framework preset = "None", Build command = (empty), and
+// Build output directory = "public" in the Cloudflare Dashboard.
+//
+// If you want to deploy or preview with Wrangler CLI (`npx wrangler pages dev` /
+// `npx wrangler pages deploy`), copy this file to `wrangler.jsonc` and set
+// `name` to match your exact Cloudflare Pages project name in the dashboard.
+{
+  "name": "pauloradatz-website",
+  "compatibility_date": "2026-12-11",
+  "pages_build_output_dir": "./public"
+}

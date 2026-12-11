@@ -1,0 +1,184 @@
+/* Design System 3.0 — Poli-USP Edition */
+
+:root {
+    --poli-base: #EEF0F8;
+    --poli-50: #F6F7FC;
+    --poli-100: #E5E9F6;
+    --poli-200: #CFD6EE;
+    --poli-300: #AEBAE0;
+    --poli-400: #626EA8;
+    --poli-500: #465094;
+    --poli-600: #303880;
+    --poli-700: #202294;
+    --poli-800: #181687;
+    --poli-900: #12107E;
+    --poli-950: #0B0954;
+    --poli-yellow: #FCF101;
+    --poli-yellow-soft: #FEF78B;
+    --poli-yellow-dark: #D8CE00;
+}
+
+/* --- DIGITAL ARCHITECT BASE STYLES (POLI-USP PALETTE) --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--poli-base);
+    /* Luminous cool architectural base harmonized with Poli-USP Blue */
+    color: var(--poli-900);
+    overflow-x: hidden;
+}
+
+/* REVEAL ANIMATIONS */
+.reveal {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TEXT REVEAL WRAPPERS */
+.text-reveal-wrapper {
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: bottom;
+}
+
+.text-reveal-content {
+    transform: translateY(110%);
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+    display: block;
+}
+
+.reveal-active .text-reveal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* DELAYS */
+.delay-100 {
+    transition-delay: 0.1s;
+}
+
+.delay-200 {
+    transition-delay: 0.2s;
+}
+
+.delay-300 {
+    transition-delay: 0.3s;
+}
+
+.delay-500 {
+    transition-delay: 0.5s;
+}
+
+.delay-700 {
+    transition-delay: 0.7s;
+}
+
+/* MARQUEE */
+.marquee-container {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+}
+
+.marquee-content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    min-width: 100%;
+    animation: poli-marquee-scroll 40s linear infinite;
+}
+
+@keyframes poli-marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* --- GEMINI BEAM & GLOW EFFECTS --- */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Flashlight/Glow Effect */
+.flashlight-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.flashlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0px;
+    background: radial-gradient(
+        600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(252, 241, 1, 0.22),
+        transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.flashlight-card:hover::before {
+    opacity: 1;
+}
+
+/* Glass Panel */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(18, 16, 126, 0.15);
+}
+
+/* Transparent Lettering Support */
+.transparent-text-outline {
+    -webkit-text-stroke: 1px rgba(18, 16, 126, 0.35);
+    color: transparent;
+}
+
+/* Custom Scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Grid Background for sections */
+.bg-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(18, 16, 126, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 16, 126, 0.06) 1px, transparent 1px);
+}
+
+.bg-grid-dark {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(252, 241, 1, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(252, 241, 1, 0.12) 1px, transparent 1px);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .text-reveal-content {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .marquee-content {
+        animation: none;
+    }
+}

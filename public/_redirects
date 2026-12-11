@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects (processed before static fallback).
+# Legacy homepage & English root aliases
+/home / 301
+/en / 301
+
+# Radatz Academy BR legacy aliases (replace preview URL before public launch)
+/radatz-academy-br https://radatz-academy-br-preview.remotekrill7.chatgpt.site 301
+/radatzacademybr https://radatz-academy-br-preview.remotekrill7.chatgpt.site 301
+/radatzacademybrasilold https://radatz-academy-br-preview.remotekrill7.chatgpt.site 301

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Video 0: Introducing py-dss-toolkit | Paulo Radatz</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/poli-design-system.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="shell bar"><a class="brand" href="/"><span class="monogram" aria-hidden="true">PR</span>Paulo Radatz</a><nav aria-label="Navigation"><a href="/">Home</a><a href="/aboutme/">About</a><a href="/opendss-courses/">Courses</a><a href="/en/resources/" aria-current="page">Resources</a><details class="nav-tools"><summary>OpenDSS tools</summary><div><a href="https://github.com/PauloRadatz/py_dss_interface">py-dss-interface</a><a href="/py-dss-toolkit_videos/">py-dss-toolkit</a><a href="https://github.com/PauloRadatz/bdgd2opendss">BDGD2OpenDSS</a></div></details><details class="nav-tools"><summary>Portuguese resources</summary><div><a href="/opendss-curso-usp/">OpenDSS na Poli-USP</a><a href="/oqueopendss/">O que é o OpenDSS?</a><a href="/opendssbrasil/">OpenDSS no Brasil</a><a href="/como-aprender-opendss/">Como Aprender OpenDSS</a><a href="/cursos-proprios/">Meus Cursos</a><a href="/pt/recursos/">Todos os recursos</a></div></details></nav><div class="lang" role="group" aria-label="Language"><span class="current-lang" aria-label="English" lang="en" aria-current="true">EN</span><a href="/pt/recursos/" lang="pt" aria-label="Português">PT</a></div></div></header>
+<main id="main" class="site-main" tabindex="-1"><section id="section-1" class="content-band night leading-band"><div class="shell"><div class="prose"><p class="eyebrow">OpenDSS · Resources</p><h1>Video 0: Introducing py-dss-toolkit</h1><figure class="video"><iframe title="Video: Video 0: Introducing py-dss-toolkit" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/YOGHW72ADD8"></iframe><figcaption><a href="https://www.youtube.com/watch?v=YOGHW72ADD8">Watch on YouTube</a></figcaption></figure><h3><strong>py-dss-toolkit Is Here! Advanced OpenDSS Control with Python</strong></h3><p><a class="primary" href="/opendss-courses/">Explore OpenDSS Courses</a></p></div></div></section><section id="section-2" class="content-band bluewash"><div class="shell"><div class="prose"><h2>🎯 Objective</h2>
+<p>Introduce the py-dss-toolkit, clarify its relationship with py-dss-interface, and point learners to examples and resources for using OpenDSS with Python.</p>
+<hr>
+<h2>🧠 Key Concepts</h2>
+<ul>
+<li><p>py-dss-toolkit</p>
+</li>
+<li><p>py-dss-interface</p>
+</li>
+<li><p>OpenDSS integration</p>
+</li>
+<li><p>Automation and results organization</p>
+</li>
+<li><p>Snapshot and time-series studies</p>
+</li>
+</ul>
+<hr>
+<h2>📜 Transcript Summary</h2>
+<p>Paulo Radatz presents the py-dss-toolkit, a higher-level Python package that builds on py-dss-interface (the Python connection to the official OpenDSS engine) to automate tasks, organize results, and simplify complex distribution studies; he emphasizes that py-dss-toolkit depends on py-dss-interface rather than replacing it, points to GitHub examples for circuit visualization, model exploration, snapshot and time-series studies, and promotes a detailed py-dss-interface course available at Website: pauloradatz.me. </p>
+<p>Topics: distribution systems, OpenDSS, and Python.</p>
+<hr>
+<h2>💬 Suggested LLM Prompts</h2>
+<ul>
+<li><p>How do I install and set up py-dss-toolkit together with py-dss-interface for running OpenDSS simulations on my machine?</p>
+</li>
+<li><p>Can you show example code and a workflow using py-dss-toolkit for a snapshot study and for a time-series study?</p>
+</li>
+<li><p>What tasks does py-dss-toolkit automate compared to using py-dss-interface directly, and when should I extend vs rely on the toolkit?</p>
+</li>
+</ul>
+<hr>
+<h2>📖 Table of Contents</h2>
+<ul>
+<li><p>Introduction</p>
+</li>
+<li><p>What is py-dss-toolkit?</p>
+</li>
+<li><p>Relationship to py-dss-interface</p>
+</li>
+<li><p><a href="https://github.com/PauloRadatz/py_dss_toolkit/tree/master/examples">GitHub examples</a> and featured use cases</p>
+</li>
+<li><p>Learning resources and course. <a href="/opendss-courses/">Website</a></p>
+</li>
+<li><p>Next steps and call to action</p>
+</li>
+</ul>
+<hr>
+<h2>📚 Glossary</h2>
+<ul>
+<li><p><strong>OpenDSS</strong>: An open-source electric power distribution system simulator used for steady-state and time-series analysis.</p>
+</li>
+<li><p><strong>py-dss-interface</strong>: A Python library that connects to the official OpenDSS engine to enable programmatic control and data exchange.</p>
+</li>
+<li><p><strong>py-dss-toolkit</strong>: A higher-level Python package built on top of py-dss-interface that automates common workflows, organizes results, and simplifies complex distribution studies.</p>
+</li>
+<li><p><strong>Snapshot study</strong>: A single-time-step analysis of the network capturing steady-state conditions at a particular moment.</p>
+</li>
+<li><p><strong>Time-series study</strong>: An analysis across multiple time steps that captures temporal behavior and dynamics of distribution system components and loads.</p>
+</li>
+</ul>
+<hr>
+<h2>🕒 Full Transcript</h2>
+<h3>Introduction (00:00:00)</h3>
+<p>Hi everyone, this is Paulo Radatz, and today I'm excited to share something new that could transform the way you work with OpenDSS and Python.</p>
+<h3>Introducing py-dss-toolkit (00:00:16)</h3>
+<p>Let me introduce py-dss-toolkit, a new Python package designed to provide you advanced capabilities on top of py-dss-interface.</p>
+<h3>Why use the toolkit (00:00:26)</h3>
+<p>If you are using py-dss-interface, the toolkit is going to save you a lot of time by automating tasks, organizing results, and even simplifying complex studies.</p>
+<h3>Relationship to py-dss-interface (00:00:41)</h3>
+<p>Just to make it clear, py-dss-toolkit is not a replacement for py-dss-interface. In fact, it depends on it.</p>
+<h3>How the pieces fit together (00:00:50)</h3>
+<p>Think of it this way: py-dss-interface is how you connect to the official version of OpenDSS, the version that EPRI provides. And py-dss-toolkit builds on top of py-dss-interface to provide enhanced capabilities. So if you want to use the toolkit, you need to have py-dss-interface.</p>
+<h3>Learn py-dss-interface (00:01:12)</h3>
+<p>Now, if you are interested in learning py-dss-interface in detail, I have created a complete course that walks you through it step by step. You can check this course out using my website, pauloradatz.me. And this month, I'm offering you a 25% discount if you use the coupon code that I'm sharing on the screen.</p>
+<h3>Examples in the GitHub repository (00:01:50)</h3>
+<p>If I go back to py-dss-toolkit and where we can find examples in the GitHub repository, we can find examples that talk about circuit visualization, model exploration, organizing results, how to do snapshot studies, and time series studies. So you have several examples ready to run that you can explore and try to understand more about this package.</p>
+<h3>Upcoming walkthroughs and call to action (00:02:18)</h3>
+<p>I don't want to go into those things right now since this is just an introduction video, but in the upcoming videos, I really want to walk through the main features of this package. So make sure you are subscribed to my channel, turn on the notifications, and leave a comment below telling me which example you want to see first.</p>
+<h3>Closing (00:02:39)</h3>
+<p>Anyways, thanks for watching. I'm very excited to continue developing this tool and helping you to get even more out of OpenDSS and Python. Thanks so much and see you next time.</p>
+
+  
+
+</div></div></section><section id="section-3" class="content-band night"><div class="shell"><div class="prose"><h2>Be first to know.</h2><p>Get an email when I publish new tutorials, videos, and code examples.</p><div class="notice">Send questions or feedback by email: <a href="mailto:paulo.radatz@gmail.com">paulo.radatz@gmail.com</a></div></div></div></section></main><footer class="shell footer"><span>Paulo Radatz</span><a href="mailto:paulo.radatz@gmail.com">Contact</a><a href="https://github.com/PauloRadatz">GitHub</a><a href="https://www.linkedin.com/in/pauloradatz/">LinkedIn</a><span class="preview">Private preview</span></footer><script src="/assets/js/poli-design-system.js" defer></script></body></html>

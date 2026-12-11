@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Video 1: Introduction to the playlist | Paulo Radatz</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/poli-design-system.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="shell bar"><a class="brand" href="/"><span class="monogram" aria-hidden="true">PR</span>Paulo Radatz</a><nav aria-label="Navigation"><a href="/">Home</a><a href="/aboutme/">About</a><a href="/opendss-courses/">Courses</a><a href="/en/resources/" aria-current="page">Resources</a><details class="nav-tools"><summary>OpenDSS tools</summary><div><a href="https://github.com/PauloRadatz/py_dss_interface">py-dss-interface</a><a href="/py-dss-toolkit_videos/">py-dss-toolkit</a><a href="https://github.com/PauloRadatz/bdgd2opendss">BDGD2OpenDSS</a></div></details><details class="nav-tools"><summary>Portuguese resources</summary><div><a href="/opendss-curso-usp/">OpenDSS na Poli-USP</a><a href="/oqueopendss/">O que é o OpenDSS?</a><a href="/opendssbrasil/">OpenDSS no Brasil</a><a href="/como-aprender-opendss/">Como Aprender OpenDSS</a><a href="/cursos-proprios/">Meus Cursos</a><a href="/pt/recursos/">Todos os recursos</a></div></details></nav><div class="lang" role="group" aria-label="Language"><span class="current-lang" aria-label="English" lang="en" aria-current="true">EN</span><a href="/pt/recursos/" lang="pt" aria-label="Português">PT</a></div></div></header>
+<main id="main" class="site-main" tabindex="-1"><section id="section-1" class="content-band night leading-band"><div class="shell"><div class="prose"><p class="eyebrow">OpenDSS · Resources</p><h1>Video 1: Introduction to the playlist</h1><figure class="video"><iframe title="Video: Video 1: Introduction to the playlist" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/wWp0AveL-OI"></iframe><figcaption><a href="https://www.youtube.com/watch?v=wWp0AveL-OI">Watch on YouTube</a></figcaption></figure><h3><strong>1 - py-dss-toolkit | Introduction to py-dss-toolkit Playlist</strong></h3><p><a class="primary" href="/opendss-courses/">Explore OpenDSS Courses</a></p></div></div></section><section id="section-2" class="content-band bluewash"><div class="shell"><div class="prose"><h2>🎯 Objective</h2>
+<p>Introduce py-dss-toolkit through a tutorial series by Paulo Radatz, demonstrating how to use it with py-dss-interface and OpenDSS to access model data, run simulations, and visualize results.</p>
+<hr>
+<h2>🧠 Key Concepts</h2>
+<ul>
+<li><p>py-dss-toolkit</p>
+</li>
+<li><p>py-dss-interface</p>
+</li>
+<li><p>OpenDSS model access</p>
+</li>
+<li><p>Snapshot and QSTS simulations</p>
+</li>
+<li><p>Visualization and result analysis</p>
+</li>
+</ul>
+<hr>
+<h2>📜 Transcript Summary</h2>
+<p>Paulo Radatz presents an overview of a planned 12–14 video tutorial series that teaches py-dss-toolkit, a Python package built on top of py-dss-interface to simplify working with OpenDSS. The series will cover repository examples, accessing model data (lines, transformers, element counts), running snapshot simulations and quasi-static time series (QSTS) simulations, extracting and checking results (voltages, powers, violations), and visualization such as voltage profiles and circuit topology plots. Videos will be released roughly weekly and the presenter invites feedback, suggestions, and subscriptions. Website: pauloradatz.me </p>
+<p>Topics: distribution systems, OpenDSS, and Python</p>
+<hr>
+<h2>💬 Suggested LLM Prompts</h2>
+<ul>
+<li><p>How do I install py-dss-toolkit and py-dss-interface and set up OpenDSS to run the tutorial examples?</p>
+</li>
+<li><p>What is the simplest py-dss-toolkit workflow to load a circuit, list lines and transformers, and count elements programmatically?</p>
+</li>
+<li><p>How can I run a QSTS simulation with py-dss-toolkit and automatically detect voltage violations and produce a voltage profile plot?</p>
+</li>
+</ul>
+<hr>
+<h2>📖 Table of Contents</h2>
+<ul>
+<li><p>Introduction (py-dss-toolkit overview)</p>
+</li>
+<li><p>Tutorial schedule and goals</p>
+</li>
+<li><p>Repository and example scripts</p>
+</li>
+<li><p>Accessing OpenDSS model data</p>
+</li>
+<li><p>Snapshot simulations and results</p>
+</li>
+<li><p>Quasi-static time series (QSTS) simulations</p>
+</li>
+<li><p>Visualization and plotting</p>
+</li>
+<li><p>Wrap-up, feedback, and next steps</p>
+</li>
+</ul>
+<hr>
+<h2>📚 Glossary</h2>
+<ul>
+<li><p><strong>OpenDSS</strong>: An open-source electrical distribution system simulator used for modeling and analyzing distribution networks.</p>
+</li>
+<li><p><strong>py-dss-toolkit</strong>: A Python package that provides high-level utilities to control OpenDSS and simplify model access, simulation execution, and result processing.</p>
+</li>
+<li><p><strong>py-dss-interface</strong>: A lower-level package that connects Python to OpenDSS and serves as the dependency upon which py-dss-toolkit is built.</p>
+</li>
+<li><p><strong>Snapshot simulation</strong>: A single-time-step simulation in OpenDSS that evaluates network conditions at one moment to obtain voltages, currents, and powers.</p>
+</li>
+<li><p><strong>Quasi-static time series (QSTS)</strong>: A sequence of steady-state simulations performed over successive time steps to represent system behavior over time.</p>
+</li>
+</ul>
+<hr>
+<h2>🕒 Full Transcript</h2>
+<h3>Introduction (00:00:00)</h3>
+<p>Hi everyone, this is Paulo Radatz and today we are starting a new tutorial in my channel. It's going to be about py-dss-toolkit. This is a Python package that is meant to provide you at best capabilities to control OpenDSS.</p>
+<h3>Relation to py-dss-interface (00:00:16)</h3>
+<p>This package is not meant to replace the py-dss-interface. That is another package that connects to OpenDSS. The py-dss-toolkit depends on py-dss-interface, but provides you a bunch of functionalities that make it very easy to use OpenDSS. I would say that these two can definitely transform the way you are using OpenDSS.</p>
+<h3>Tutorial format and subscription (00:00:46)</h3>
+<p>So before I talk about the tutorial, the way we're gonna do it, what we're gonna have on the tutorial, I just want to ask you guys to subscribe to my channel. Just 40% of you are subscribed. So if you can subscribe, that would be great. I would appreciate it. Thanks so much.</p>
+<h3>Schedule (00:01:07)</h3>
+<p>Now regarding the tutorial, I'm planning to do maybe 12 or 14 videos, right? And then I'll be releasing every single week, probably on Saturdays. So again subscribe to my channel so you can follow that.</p>
+<h3>Goal and repository (00:01:20)</h3>
+<p>Now the goal here is to cover py-dss-toolkit. If I go here in my GitHub, you're gonna see the repository and here we have some examples and in here I have DSS tools, which are the folder that we have, you know, the content that I'll be covering, but I'll be creating my own scripts and sharing with you later.</p>
+<h3>What we'll cover (00:01:45)</h3>
+<p>But here pretty much you're gonna talk about how access model data, right? We load OpenDSS, how we can get the lines, the information of transformers, how we can get the number of elements we have. So this is more towards the model itself. We're also going to talk about snapshot simulation and get results, right? I'm gonna easy get results from a snapshot simulation, check if there are violations, check the voltage, the powers and we're gonna also later do for QSTS, quasi-static time series simulations and then we're gonna see how this package can help you with just one line of code. And then finally we go we're gonna cover a few visualization capabilities, plotting the voltage profile, plotting the circuit topology, right, with some results.</p>
+<h3>Schedule recap and closing (00:02:44)</h3>
+<p>So that's the idea again, around 12-14 videos once a week. And that's gonna be what we're gonna be covering, py-dss-toolkit, and I hope you enjoy it. If you have any suggestion, anything you want to hear more about it, please just send me a message or put that in this comment section below. Don't forget to subscribe to my channel, leave the thumbs up and I'll see you in the next video.</p>
+
+  
+
+</div></div></section><section id="section-3" class="content-band night"><div class="shell"><div class="prose"><h2>Be first to know.</h2><p>Get an email when I publish new tutorials, videos, and code examples.</p><div class="notice">Send questions or feedback by email: <a href="mailto:paulo.radatz@gmail.com">paulo.radatz@gmail.com</a></div></div></div></section></main><footer class="shell footer"><span>Paulo Radatz</span><a href="mailto:paulo.radatz@gmail.com">Contact</a><a href="https://github.com/PauloRadatz">GitHub</a><a href="https://www.linkedin.com/in/pauloradatz/">LinkedIn</a><span class="preview">Private preview</span></footer><script src="/assets/js/poli-design-system.js" defer></script></body></html>
