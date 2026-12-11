@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import html.parser
+import json
 import pathlib
 import re
 import sys
@@ -165,6 +166,40 @@ def validate_headers(errors: list[str]) -> int:
     return rule_count
 
 
+def validate_wrangler_config(errors: list[str]) -> None:
+    wrangler_file = REPO_ROOT / "wrangler.jsonc"
+    if not wrangler_file.is_file():
+        errors.append("Missing required Cloudflare config: wrangler.jsonc")
+        return
+
+    raw = wrangler_file.read_text(encoding="utf-8")
+    stripped = re.sub(r"^\s*//.*$", "", raw, flags=re.MULTILINE)
+    try:
+        cfg = json.loads(stripped)
+    except json.JSONDecodeError as exc:
+        errors.append(f"wrangler.jsonc: invalid JSON ({exc})")
+        return
+
+    if not cfg.get("name"):
+        errors.append("wrangler.jsonc: missing 'name'")
+    if not cfg.get("compatibility_date"):
+        errors.append("wrangler.jsonc: missing 'compatibility_date'")
+    assets = cfg.get("assets")
+    if not isinstance(assets, dict):
+        errors.append("wrangler.jsonc: missing 'assets' object")
+        return
+
+    assets_dir = (REPO_ROOT / str(assets.get("directory", ""))).resolve()
+    if assets_dir != PUBLIC_DIR.resolve():
+        errors.append(
+            f"wrangler.jsonc: assets.directory ({assets.get('directory')!r}) must resolve to public/"
+        )
+    if assets.get("not_found_handling") != "404-page":
+        errors.append(
+            f"wrangler.jsonc: expected assets.not_found_handling='404-page', got {assets.get('not_found_handling')!r}"
+        )
+
+
 def resolve_internal_path(path: str, redirect_sources: set[str]) -> pathlib.Path | None:
     if not path.startswith("/"):
         return None
@@ -192,10 +227,11 @@ def main() -> int:
         print(f"ERROR: {PUBLIC_DIR} does not exist.", file=sys.stderr)
         return 1
 
-    # 1. Required root files
+    # 1. Required root files & Wrangler config
     for name in REQUIRED_ROOT_FILES:
         if not (PUBLIC_DIR / name).is_file():
-            errors.append(f"Missing required Cloudflare Pages file: public/{name}")
+            errors.append(f"Missing required Cloudflare file: public/{name}")
+    validate_wrangler_config(errors)
 
     # 2. _redirects & _headers
     redirect_sources = parse_redirects(errors)

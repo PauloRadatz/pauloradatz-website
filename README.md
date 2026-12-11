@@ -1,12 +1,12 @@
 # Paulo Radatz · Personal Website
 
-Bilingual (English / Portuguese) static website for OpenDSS courses, Python toolkits, videos, workshops, and power systems resources, built with the zero-CDN **Poli-USP Design System 3.0** and ready for **Cloudflare Pages**.
+Bilingual (English / Portuguese) static website for OpenDSS courses, Python toolkits, videos, workshops, and power systems resources, built with the zero-CDN **Poli-USP Design System 3.0** and configured for **Cloudflare Workers Static Assets**.
 
 ## Quick Start
 
 No build step or Node.js installation is required. Python 3 is only needed for local preview and validation scripts.
 
-### Local preview (mirrors Cloudflare Pages routing)
+### Local preview (mirrors Cloudflare static routing)
 
 ```bash
 python scripts/serve.py
@@ -28,9 +28,9 @@ The same validation runs automatically in GitHub Actions (`.github/workflows/ci.
 .
 ├── .github/workflows/ci.yml   # Automated link, asset, and config validation
 ├── docs/
-│   ├── deployment.md          # Cloudflare Pages setup & pre-launch checklist
+│   ├── deployment.md          # Cloudflare deployment guide & pre-launch checklist
 │   └── design-system/         # Poli-USP Design System 3.0 visual showcase (reference only)
-├── public/                    # Cloudflare Pages build output directory (deploy root)
+├── public/                    # Static site deploy root (configured in wrangler.jsonc)
 │   ├── _headers               # Edge security, preview noindex, and cache headers
 │   ├── _redirects             # Edge 301 redirects for legacy & Academy aliases
 │   ├── 404.html               # Bilingual custom 404 page
@@ -46,18 +46,14 @@ The same validation runs automatically in GitHub Actions (`.github/workflows/ci.
 │   └── ...                    # Content routes (clean URLs matching legacy slugs)
 ├── scripts/
 │   ├── check_site.py          # Zero-dependency integrity validator
-│   └── serve.py               # Local Cloudflare-Pages-compatible dev server
-└── wrangler.example.jsonc     # Optional Wrangler CLI template
+│   └── serve.py               # Local Cloudflare-compatible dev server
+└── wrangler.jsonc             # Cloudflare Workers Static Assets configuration
 ```
 
-## Cloudflare Pages Integration
+## Cloudflare Integration
 
-Connect this repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git** with:
+`wrangler.jsonc` configures Cloudflare automatically to serve `public/` as a zero-build static site (`assets.directory: "./public"`, `html_handling: "auto-trailing-slash"`, `not_found_handling: "404-page"`).
 
-| Setting | Value |
-| --- | --- |
-| **Framework preset** | `None` |
-| **Build command** | *(empty)* |
-| **Build output directory** | `public` |
+Connect this repository in **Cloudflare Dashboard → Workers & Pages → + Create application → Import a repository** and click **Deploy**.
 
 See [docs/deployment.md](docs/deployment.md) for custom domains, optional Wrangler CLI usage, and the full pre-launch checklist (switching from private preview to public indexing, updating Radatz Academy BR links, and verifying embeds).

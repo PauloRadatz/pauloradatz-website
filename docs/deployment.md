@@ -1,47 +1,39 @@
-# Deploying to Cloudflare Pages
+# Deploying to Cloudflare (Workers Static Assets)
 
-This repository is structured as a zero-build static site whose deployable output lives directly in `public/`.
+This repository is a zero-build static site configured for **Cloudflare Workers Static Assets** via `wrangler.jsonc`, serving all files from `public/`.
 
-## 1. Connect GitHub to Cloudflare Pages
+## 1. Connect GitHub in the Cloudflare Dashboard
 
-1. Open the **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select the `PauloRadatz/pauloradatz-website` repository.
-3. Configure the build settings:
+1. Open the **Cloudflare Dashboard** → **Workers & Pages** → **+ Create application** → **Import a repository**.
+2. Select `PauloRadatz/pauloradatz-website`.
+3. Cloudflare automatically reads `wrangler.jsonc` (`name: "pauloradatz-website"`, `assets.directory: "./public"`).
+   - Leave **Build command** empty (no build step is required).
+   - Keep **Path** as `/`.
+4. Click **Deploy**.
 
-| Setting | Value |
-| --- | --- |
-| **Production branch** | `main` |
-| **Framework preset** | `None` |
-| **Build command** | *(leave blank)* |
-| **Build output directory** | `public` |
-| **Root directory** | `/` *(default)* |
-
-4. Click **Save and Deploy**.
-
-Cloudflare Pages will automatically:
-- Deploy `main` to production and generate preview URLs for every feature branch and pull request.
+Cloudflare will automatically:
+- Deploy `main` to `https://pauloradatz-website.<your-subdomain>.workers.dev` and generate preview URLs for branches and pull requests.
+- Serve all static asset requests for free with unlimited requests.
 - Apply HTTP security and cache headers from `public/_headers`.
-- Execute 301 edge redirects from `public/_redirects`.
-- Serve `public/404.html` with an HTTP `404` status for unknown paths (disabling SPA fallback mode).
+- Execute `301` edge redirects from `public/_redirects`.
+- Serve `public/404.html` with an HTTP `404` status for unknown paths (`not_found_handling: "404-page"`).
+
+*(Note: Classic **Cloudflare Pages** is also compatible — just leave Build command empty and set Build output directory to `public`.)*
 
 ## 2. Optional: Local & CLI Deploys with Wrangler
 
-A `wrangler.jsonc` file is intentionally **not** committed so that Git-connected Cloudflare Pages projects never fail with a project-name mismatch error.
-
-If you want to preview or deploy via Wrangler CLI:
+If you have Node.js installed and want to preview or deploy from the terminal:
 
 ```bash
-cp wrangler.example.jsonc wrangler.jsonc
-# Edit "name" inside wrangler.jsonc to match your Cloudflare Pages project name
-npx wrangler pages dev
-npx wrangler pages deploy
+npx wrangler dev
+npx wrangler deploy
 ```
 
 ## 3. Custom Domain & Canonical Redirects
 
 When you are ready to point your custom domain (e.g., `pauloradatz.me`):
 
-1. Add the apex domain (`pauloradatz.me`) and `www.pauloradatz.me` under **Pages project → Custom domains**.
+1. Add the apex domain (`pauloradatz.me`) and `www.pauloradatz.me` under your project's **Settings → Domains & Routes → + Add → Custom domain**.
 2. Configure a Cloudflare **Single Redirect** (or Bulk Redirect) at the zone level to redirect `www.pauloradatz.me/*` → `https://pauloradatz.me/$1` (`301`). Domain-level redirects are handled in the Cloudflare Dashboard rather than `_redirects`.
 
 ## 4. Pre-Launch Checklist (Moving from Private Preview to Public)
